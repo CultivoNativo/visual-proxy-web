@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Proxy — Visión para IAs que no ven</title>
+<style>
+:root{--bg:#0b0f14;--card:#121821;--txt:#e6edf3;--mut:#9aa7b4;--acc:#34d399;--acc2:#38bdf8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:24px}
+header{padding:56px 0 24px;text-align:center}
+.tag{color:var(--acc);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}
+h1{font-size:2.3rem;margin:10px 0}
+.sub{color:var(--mut);max-width:620px;margin:0 auto}
+.btn{display:inline-block;background:var(--acc);color:#04110b;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;margin:6px}
+.btn.alt{background:transparent;border:1px solid var(--acc2);color:var(--acc2)}
+.cta{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:30px 0}
+.card{background:var(--card);border:1px solid #1d2733;border-radius:14px;padding:18px}
+.card h3{color:var(--acc2);margin-bottom:6px;font-size:1rem}
+.card p{color:var(--mut);font-size:.9rem}
+h2{margin:36px 0 10px}
+pre{background:#0d1117;border:1px solid #1d2733;border-radius:10px;padding:16px;overflow-x:auto;font-size:.82rem;color:#9be9c4}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+td,th{border:1px solid #1d2733;padding:10px;text-align:left;font-size:.9rem}
+footer{color:var(--mut);text-align:center;padding:40px 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="tag">Visual Proxy API v1.1</div>
+<h1>Dale ojos a las IAs que no ven</h1>
+<p class="sub">Convertimos imágenes en datos estructurados (JSON VON) listos para que cualquier LLM de texto razone: productos con precio y descuento, recibos con ítems y totales, interfaces con componentes.</p>
+<div class="cta">
+<a class="btn" href="https://visual-proxy.onrender.com/docs" target="_blank">Probar la API</a>
+<a class="btn alt" href="#precios">Ver precios</a>
+</div>
+</header>
+
+<h2>Los 4 lentes</h2>
+<div class="grid">
+<div class="card"><h3>🛒 commerce</h3><p>Precio, precio original, descuento, vendedor, rating, reviews, envío, condición. Validado con MercadoLibre ARS (confianza 0.98).</p></div>
+<div class="card"><h3>🧾 docs</h3><p>Emisor, fecha, moneda, ítems con subtotales, total e impuestos. Para automatización contable y gastos.</p></div>
+<div class="card"><h3>🖥️ ui</h3><p>Componentes, layout, acciones y paleta de colores. Para screenshot-to-code y QA.</p></div>
+<div class="card"><h3>🔍 general</h3><p>Clasificación, objetos, texto, escena y estilo. El VON completo para cualquier imagen.</p></div>
+</div>
+
+<h2>Ejemplo real (screenshot de MercadoLibre → JSON)</h2>
+<pre>POST /analyze/upload  (lens=commerce)
+
+{
+  "product_name": "Soldadora Mig 100 Amp ... Dogo",
+  "brand": "Dogo",
+  "visible_price": 219733.08,
+  "original_price": 362500,
+  "discount_percent": 39,
+  "currency": "ARS",
+  "seller": "GRAMABI",
+  "rating": 4.6,
+  "reviews_count": 151,
+  "shipping_free": true,
+  "confidence_overall": 0.98
+}</pre>
+
+<h2 id="precios">Precios</h2>
+<table>
+<tr><th>Plan</th><th>Precio</th><th>Requests/mes</th></tr>
+<tr><td>Free</td><td>$0</td><td>100</td></tr>
+<tr><td>Pro</td><td>$29</td><td>2,000</td></tr>
+<tr><td>Scale</td><td>$99</td><td>10,000 + soporte</td></tr>
+</table>
+
+<h2>Piloto abierto</h2>
+<p class="sub">Buscamos 3 usuarios piloto: 2 semanas gratis (500 requests) a cambio de una llamada de feedback. Escribinos para pedir tu key.</p>
+
+<footer>Visual Proxy · Hecho en Argentina · visual-proxy.onrender.com</footer>
+</div>
+</body>
+</html>
